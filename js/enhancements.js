@@ -24,12 +24,37 @@
 
   document.documentElement.classList.add('reveal-enabled');
 
+  // Stagger within the batch, not by position on the page. The counter resets
+  // on every observer callback, so the delay is an element's place among the
+  // ones that crossed the line *together* — a lone section arriving mid-scroll
+  // gets no delay at all, while a screenful entering at once cascades. Keying
+  // it to DOM order instead would make the ninth section on media.html wait
+  // most of a second for a reveal nobody saw queue up.
+  var STEP = 90;
+  var MAX_STEPS = 6;
+
   var observer = new IntersectionObserver(function (entries, obs) {
+    var place = 0;
+
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        obs.unobserve(entry.target);
+      if (!entry.isIntersecting) {
+        return;
       }
+
+      obs.unobserve(entry.target);
+
+      var delay = Math.min(place++, MAX_STEPS) * STEP;
+      if (!delay) {
+        entry.target.classList.add('in-view');
+        return;
+      }
+
+      // Delaying the class rather than setting transition-delay in CSS: the
+      // base `section` rule drives reveal and hover off one transition, so a
+      // delay there would also lag the hover glow for the rest of the visit.
+      window.setTimeout(function () {
+        entry.target.classList.add('in-view');
+      }, delay);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
