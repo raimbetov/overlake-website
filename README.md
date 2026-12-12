@@ -1,8 +1,8 @@
 [![DOI](https://zenodo.org/badge/948136126.svg)](https://doi.org/10.5281/zenodo.16997419) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-# overlake.bio
+# Overlake Biotechnologies
 
-Static website for `overlake.bio`, served via GitHub Pages.
+Static website for `overlake-bio.tech`, served via GitHub Pages.
 
 ## Under The Hood
 

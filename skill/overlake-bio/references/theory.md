@@ -4,7 +4,7 @@
 of the crosslinked extracellular matrix for the emergence of the hallmarks of aging*
 
 Rakhan Aimbetov, December 2024. Preprint on OSF: <https://doi.org/10.31219/osf.io/anc8u>
-· PDF: <https://overlake.bio/pdf/death-preprint.pdf>
+· PDF: <https://overlake-bio.tech/pdf/death-preprint.pdf>
 · IPFS mirror: `bafybeibquffcsww6r56l3wsvuomiedlnrjq3mjyffojjtrugt5ogmstxbi`
 
 > *"Truly, what is stiff and hard is a companion of death; what is soft and weak
@@ -69,11 +69,11 @@ Slide decks developing the biological implications, newest first:
 
 | Year | Venue | Deck | DOI |
 |---|---|---|---|
-| 2025 | HackAging.ai | [slides](https://overlake.bio/pdf/ai-hackathon-slides.pdf) | [10.6084/m9.figshare.30454190](https://doi.org/10.6084/m9.figshare.30454190) |
-| 2024 | VitaLabs | [slides](https://overlake.bio/pdf/vitalabs-slides.pdf) | [10.6084/m9.figshare.28099607](https://doi.org/10.6084/m9.figshare.28099607) |
-| 2023 | Psi Combinator | [slides](https://overlake.bio/pdf/psi-slides.pdf) | [10.6084/m9.figshare.28103399](https://doi.org/10.6084/m9.figshare.28103399) |
-| 2023 | Hypothesis Prize | [slides](https://overlake.bio/pdf/ribo-slides.pdf) | [10.6084/m9.figshare.30359905](https://doi.org/10.6084/m9.figshare.30359905) |
-| 2023 | Longevity Hackathon | [slides](https://overlake.bio/pdf/longhack-slides.pdf) | [10.6084/m9.figshare.28103363](https://doi.org/10.6084/m9.figshare.28103363) |
+| 2025 | HackAging.ai | [slides](https://overlake-bio.tech/pdf/ai-hackathon-slides.pdf) | [10.6084/m9.figshare.30454190](https://doi.org/10.6084/m9.figshare.30454190) |
+| 2024 | VitaLabs | [slides](https://overlake-bio.tech/pdf/vitalabs-slides.pdf) | [10.6084/m9.figshare.28099607](https://doi.org/10.6084/m9.figshare.28099607) |
+| 2023 | Psi Combinator | [slides](https://overlake-bio.tech/pdf/psi-slides.pdf) | [10.6084/m9.figshare.28103399](https://doi.org/10.6084/m9.figshare.28103399) |
+| 2023 | Hypothesis Prize | [slides](https://overlake-bio.tech/pdf/ribo-slides.pdf) | [10.6084/m9.figshare.30359905](https://doi.org/10.6084/m9.figshare.30359905) |
+| 2023 | Longevity Hackathon | [slides](https://overlake-bio.tech/pdf/longhack-slides.pdf) | [10.6084/m9.figshare.28103363](https://doi.org/10.6084/m9.figshare.28103363) |
 
 Narrative version of the theory: <https://overlake.notion.site/science-59c3a239f4f344f0a2cad7288be5ac43>
 

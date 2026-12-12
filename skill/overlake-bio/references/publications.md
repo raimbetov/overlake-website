@@ -8,10 +8,10 @@ Do not present their aims as findings.
 
 ## Publications
 
-- [**preprint**] Aimbetov R. [Delocalized entropy aging theorem.](https://overlake.bio/pdf/death-preprint.pdf) *OSF*. [10.31219/osf.io/anc8u](https://doi.org/10.31219/osf.io/anc8u)
-- [**preprint**] Shrike BT, Nilsonne G, Weisser V, Aimbetov R. [Longevity biomarkers: applications and limitations.](https://overlake.bio/pdf/longevity-biomarkers-preprint.pdf) *ResearchHub*. [10.55277/researchhub.rb3ck05l](https://doi.org/10.55277/researchhub.rb3ck05l)
+- [**preprint**] Aimbetov R. [Delocalized entropy aging theorem.](https://overlake-bio.tech/pdf/death-preprint.pdf) *OSF*. [10.31219/osf.io/anc8u](https://doi.org/10.31219/osf.io/anc8u)
+- [**preprint**] Shrike BT, Nilsonne G, Weisser V, Aimbetov R. [Longevity biomarkers: applications and limitations.](https://overlake-bio.tech/pdf/longevity-biomarkers-preprint.pdf) *ResearchHub*. [10.55277/researchhub.rb3ck05l](https://doi.org/10.55277/researchhub.rb3ck05l)
 - [**preprint**] Aimbetov R. **Methylglyoxal affects translation fidelity.** *SSRN eJournal* 4566939. [10.2139/ssrn.4566939](https://dx.doi.org/10.2139/ssrn.4566939)
-- Aimbetov R, Ogryzko V. [Proteomic profiling of the carbon-starved Escherichia coli reveals upregulation of stress-inducible pathways implicated in biological adhesion and methylglyoxal metabolism.](https://overlake.bio/pdf/carbon-starvation-paper.pdf) *Res Microbiol*. [10.1016/j.resmic.2022.103968](https://doi.org/10.1016/j.resmic.2022.103968)
+- Aimbetov R, Ogryzko V. [Proteomic profiling of the carbon-starved Escherichia coli reveals upregulation of stress-inducible pathways implicated in biological adhesion and methylglyoxal metabolism.](https://overlake-bio.tech/pdf/carbon-starvation-paper.pdf) *Res Microbiol*. [10.1016/j.resmic.2022.103968](https://doi.org/10.1016/j.resmic.2022.103968)
 
 
 Earlier work is listed on PubMed: <https://www.ncbi.nlm.nih.gov/myncbi/1x7yldMKjnyAC/bibliography/public/>
@@ -20,4 +20,4 @@ Earlier work is listed on PubMed: <https://www.ncbi.nlm.nih.gov/myncbi/1x7yldMKj
 
 - Aimbetov R. **Enzyme engineering for crosslinked collagen turnover in the extracellular matrix.** *Zenodo*. [10.5281/zenodo.14719968](https://doi.org/10.5281/zenodo.14719968)
 - Aimbetov R, Maton N. **Precision medicine for brain health informed by gene-mapped MRI features.** *Zenodo*. [10.5281/zenodo.14721155](https://doi.org/10.5281/zenodo.14721155)
-- Aimbetov R. [The Extracellular Matrix Aging Atlas: a knowledgebase of time-resolved matrisome signatures extracted from public proteomic datasets.](https://overlake.bio/pdf/ecm-atlas-proposal.pdf) *ResearchHub*. [10.55277/researchhub.v2rclb70](https://doi.org/10.55277/researchhub.v2rclb70)
+- Aimbetov R. [The Extracellular Matrix Aging Atlas: a knowledgebase of time-resolved matrisome signatures extracted from public proteomic datasets.](https://overlake-bio.tech/pdf/ecm-atlas-proposal.pdf) *ResearchHub*. [10.55277/researchhub.v2rclb70](https://doi.org/10.55277/researchhub.v2rclb70)
