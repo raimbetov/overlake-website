@@ -21,8 +21,8 @@ and off-world colonization.
 The Notion page frames this as needing **multidisciplinary teams** spanning
 genetics, medicine, aerospace engineering, and ethics.
 
-Decks: [project deck](https://overlake.bio/pdf/spacefarer-phenome-deck-v4-resized.pdf)
-· [pilot deck](https://overlake.bio/pdf/spacefarer-phenome-bwc.pdf), built for the
+Decks: [project deck](https://overlake-bio.tech/pdf/spacefarer-phenome-deck-v4-resized.pdf)
+· [pilot deck](https://overlake-bio.tech/pdf/spacefarer-phenome-bwc.pdf), built for the
 *Built with Claude: Life Sciences* hackathon (July 2026) —
 [10.6084/m9.figshare.33072398](https://doi.org/10.6084/m9.figshare.33072398)
 
@@ -67,8 +67,8 @@ Matrisomic alterations in response to insult can serve as a biomarker for
 underlying pathology.
 
 Proposal: [10.55277/researchhub.v2rclb70](https://doi.org/10.55277/researchhub.v2rclb70)
-· [PDF](https://overlake.bio/pdf/ecm-atlas-proposal.pdf)
-· Deck: [ai-hackathon-slides.pdf](https://overlake.bio/pdf/ai-hackathon-slides.pdf)
+· [PDF](https://overlake-bio.tech/pdf/ecm-atlas-proposal.pdf)
+· Deck: [ai-hackathon-slides.pdf](https://overlake-bio.tech/pdf/ai-hackathon-slides.pdf)
 — [10.6084/m9.figshare.30454190](https://doi.org/10.6084/m9.figshare.30454190)
 
 ---
@@ -87,7 +87,7 @@ AGEs down, potentially reversing or mitigating a key contributor to aging. The
 Notion page notes that damage to long-lived proteins such as those in the ECM has
 been proposed as a **new hallmark of aging**.
 
-Deck: [psi-slides.pdf](https://overlake.bio/pdf/psi-slides.pdf)
+Deck: [psi-slides.pdf](https://overlake-bio.tech/pdf/psi-slides.pdf)
 · [10.6084/m9.figshare.28103399](https://doi.org/10.6084/m9.figshare.28103399)
 
 ---
@@ -109,7 +109,7 @@ misfolding pathologies.
 
 Supporting preprint: *Methylglyoxal affects translation fidelity*
 · [10.2139/ssrn.4566939](https://dx.doi.org/10.2139/ssrn.4566939)
-· Deck: [ribo-slides.pdf](https://overlake.bio/pdf/ribo-slides.pdf)
+· Deck: [ribo-slides.pdf](https://overlake-bio.tech/pdf/ribo-slides.pdf)
 — [10.6084/m9.figshare.30359905](https://doi.org/10.6084/m9.figshare.30359905).
 This is the entry that took **second place** in the 2022 Hypothesis Prize
 (see `press.md`).

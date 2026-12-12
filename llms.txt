@@ -1,6 +1,6 @@
-# overlake.bio
+# Overlake Biotechnologies
 
-> Mechanobiology as a common cause of organismal aging on Earth and physiological deterioration in space. The overlake.bio research pipeline.
+> Mechanobiology as a common cause of organismal aging on Earth and physiological deterioration in space. The Overlake Biotechnologies research pipeline.
 
 Most of this work descends from one claim — the Delocalized Entropy Aging
 Theorem: that the hallmarks of aging are emergent phenomena secondary to
@@ -9,21 +9,21 @@ causative upstream agent rather than a downstream consequence.
 
 ## Agent skill
 
-- [SKILL.md](https://overlake.bio/SKILL.md): drop-in agent skill covering this whole body of work. Reference files are fetched from https://overlake.bio/skill/overlake-bio/references/ as needed.
-- [Bundle (zip)](https://overlake.bio/skill/overlake-bio.zip): the same skill with all reference files included, for offline use.
+- [SKILL.md](https://overlake-bio.tech/SKILL.md): drop-in agent skill covering this whole body of work. Reference files are fetched from https://overlake-bio.tech/skill/overlake-bio/references/ as needed.
+- [Bundle (zip)](https://overlake-bio.tech/skill/overlake-bio.zip): the same skill with all reference files included, for offline use.
 
 ## Pages
 
-- [About](https://overlake.bio/about.html): About overlake.bio: a research initiative and think tank applying agentic AI and biomolecular design across a multi-project pipeline toward healthy lifespan extension.
-- [Projects](https://overlake.bio/projects.html): Overlake's research pipeline: the Spacefarer phenome, enzyme engineering for crosslinked collagen turnover, the ECM Aging Atlas, AGE-degrading enzymes, and ribosome glycation.
-- [Publications](https://overlake.bio/publications.html): Papers, preprints, and proposals from overlake.bio on aging, the extracellular matrix, glycation, and translation fidelity.
-- [Media](https://overlake.bio/media.html): Hackathons, prizes and programs overlake.bio has taken part in, what came of them, the decks we presented, and the press that covered it.
-- [Blog](https://overlake.bio/blog.html): Thoughts, updates, and insights from the overlake.bio research initiative.
+- [About](https://overlake-bio.tech/about.html): About Overlake Biotechnologies: a research initiative and think tank applying agentic AI and biomolecular design across a multi-project pipeline toward healthy lifespan extension.
+- [Projects](https://overlake-bio.tech/projects.html): Overlake's research pipeline: the Spacefarer phenome, enzyme engineering for crosslinked collagen turnover, the ECM Aging Atlas, AGE-degrading enzymes, and ribosome glycation.
+- [Publications](https://overlake-bio.tech/publications.html): Papers, preprints, and proposals from Overlake Biotechnologies on aging, the extracellular matrix, glycation, and translation fidelity.
+- [Media](https://overlake-bio.tech/media.html): Hackathons, prizes and programs Overlake Biotechnologies has taken part in, what came of them, the decks we presented, and the press that covered it.
+- [Blog](https://overlake-bio.tech/blog.html): Thoughts, updates, and insights from the Overlake Biotechnologies research initiative.
 
 ## Reference files
 
-- [Technology](https://overlake.bio/skill/overlake-bio/references/pipeline.md)
-- [Press and coverage](https://overlake.bio/skill/overlake-bio/references/press.md)
-- [Projects](https://overlake.bio/skill/overlake-bio/references/projects.md)
-- [Publications and proposals](https://overlake.bio/skill/overlake-bio/references/publications.md)
-- [Delocalized Entropy Aging Theorem (DEATh)](https://overlake.bio/skill/overlake-bio/references/theory.md)
+- [Technology](https://overlake-bio.tech/skill/overlake-bio/references/pipeline.md)
+- [Press and coverage](https://overlake-bio.tech/skill/overlake-bio/references/press.md)
+- [Projects](https://overlake-bio.tech/skill/overlake-bio/references/projects.md)
+- [Publications and proposals](https://overlake-bio.tech/skill/overlake-bio/references/publications.md)
+- [Delocalized Entropy Aging Theorem (DEATh)](https://overlake-bio.tech/skill/overlake-bio/references/theory.md)
