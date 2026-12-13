@@ -17,6 +17,17 @@
   src: url("../asset/fonts/Fraunces-latin.woff2") format("woff2");
 }
 
+/* Self-hosted JetBrains Mono (variable) for the label role only — the small
+   metadata that is neither heading nor prose. OFL, licence alongside the file.
+   No font CDN. */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../asset/fonts/JetBrainsMono-latin.woff2") format("woff2");
+}
+
 :root {
   /* Spacing scale */
   --space-xs: 0.25rem;   /* 4px  */
@@ -548,10 +559,52 @@ h1 {
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
 }
 
-/* Keep the small heading labels/separators on the sans stack for contrast */
-.section-tag, .section-sep {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  letter-spacing: normal;
+/* The label role — the site's third voice.
+   Headings are Fraunces, prose is the Water.css system sans, and everything
+   between the two is metadata: the tag after a heading's "|", the panel
+   ordinals and descriptors, an outlet name, a [preprint] marker, a job title,
+   the full/deck/demo buttons. All of it used to be body sans at 300 weight
+   with a letter-spacing nudge — six rules reaching for a register the stack
+   did not have, which is why the labels read as shrunken prose rather than as
+   a different kind of thing. Mono gives them one.
+
+   Borrowed from the production site's `.label` utility, minus its uppercase:
+   here the tags carry years, outlet names and lowercase button words, and
+   forcing case on those would flatten casing that means something. */
+.section-tag,
+.section-sep,
+.panel-index,
+.panel-copy,
+.highlight-kicker,
+.post-source,
+.entry-source,
+.team-role,
+.entry-link {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Mono sets wider and with a taller x-height than the sans it replaces, so the
+   same nominal size reads a step larger. These claw that back rather than
+   letting every label grow. */
+.section-tag {
+  font-size: 0.68em;
+}
+
+.panel-copy,
+.post-source,
+.entry-source,
+.team-role,
+.highlight-kicker {
+  font-size: 0.8rem;
+}
+
+.panel-index {
+  font-size: 0.76rem;
+  /* A two-digit ordinal is a code, not a word — it carries more tracking than
+     the labels that are read as language. */
+  letter-spacing: 0.14em;
 }
 
 /* Remove list bullets */
@@ -996,9 +1049,6 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
 
 /* The outlet, in the kicker's place and with the kicker's treatment */
 .post-source {
-  font-size: 0.875rem;
-  font-weight: 300;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   margin-bottom: var(--space-sm);
 }
@@ -1328,9 +1378,6 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
 
 /* Same minor-label treatment as .section-tag and .panel-copy */
 .highlight-kicker {
-  font-size: 0.875rem;
-  font-weight: 300;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   margin-bottom: var(--space-sm);
 }
@@ -1619,8 +1666,6 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
    supporting elements bracket the title rather than compete with it. */
 .panel-index {
   color: var(--text-muted);
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
   text-decoration: none;
   margin-bottom: var(--space-md);
 }
@@ -1637,8 +1682,6 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
    family already resolves identically (both start at system-ui). */
 .panel-copy {
   max-width: 24rem;
-  font-size: 0.875rem;
-  font-weight: 300;
   color: var(--text-muted);
   line-height: 1.45;
   text-decoration: none;
@@ -2165,6 +2208,22 @@ body.loading * {
   .entry-links {
     display: block;
     margin-top: 0.2cm;
+  }
+
+  /* The label role is a screen device: on paper the sheet puts everything on
+     one serif, and a mono tag beside Georgia reads as a different document.
+     Hand the labels back to the print body font. */
+  .section-tag,
+  .section-sep,
+  .panel-index,
+  .panel-copy,
+  .highlight-kicker,
+  .post-source,
+  .entry-source,
+  .team-role,
+  .entry-link {
+    font-family: inherit;
+    letter-spacing: normal;
   }
 
   .entry-link {
