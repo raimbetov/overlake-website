@@ -18,6 +18,7 @@ Earlier work is listed on PubMed: <https://www.ncbi.nlm.nih.gov/myncbi/1x7yldMKj
 
 ## Proposals
 
+- Aimbetov R. [The Spacefarer Phenome: a drug discovery pipeline for astronaut resilience.](https://www.moondao.com/project/232) *MoonDAO*.
 - Aimbetov R. **Enzyme engineering for crosslinked collagen turnover in the extracellular matrix.** *Zenodo*. [10.5281/zenodo.14719968](https://doi.org/10.5281/zenodo.14719968)
 - Aimbetov R, Maton N. **Precision medicine for brain health informed by gene-mapped MRI features.** *Zenodo*. [10.5281/zenodo.14721155](https://doi.org/10.5281/zenodo.14721155)
 - Aimbetov R. [The Extracellular Matrix Aging Atlas: a knowledgebase of time-resolved matrisome signatures extracted from public proteomic datasets.](https://overlake-bio.tech/pdf/ecm-atlas-proposal.pdf) *ResearchHub*. [10.55277/researchhub.v2rclb70](https://doi.org/10.55277/researchhub.v2rclb70)
