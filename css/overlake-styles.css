@@ -96,15 +96,21 @@ p, li {
    2. LOGO STYLES
    ======================================== */
 
+/* The lockup is sized from one knob. `biotechnologies` is set at a fixed
+   fraction of the wordmark so the two lines come out the same width: 15
+   characters against 8, which lands at 0.44 for this stack. Every context
+   below changes --logo-size only — set the two sizes separately and the
+   widths drift apart again. */
 .overlake-logo {
   text-align: right;
   line-height: 0.85;
   margin: 2rem 0;
   font-family: inherit; /* Uses water.css system fonts */
+  --logo-size: 3em;
 }
 
 .overlake-main {
-  font-size: 3em;
+  font-size: var(--logo-size);
   font-weight: 200;
   color: var(--text-bright, #212529);
   letter-spacing: -0.01em;
@@ -120,10 +126,14 @@ p, li {
 /* Bright, not blue — matches the ".bio" in the footer's .overlake-inline and
    keeps it legible against the water photograph. Only "lake" stays accented. */
 .overlake-bio {
-  font-size: 1.4em;
+  font-size: calc(var(--logo-size) * 0.44);
   color: var(--text-bright, #212529);
   font-weight: 400;
   letter-spacing: 0.1em;
+  /* letter-spacing is added after the last letter too, so the word's right
+     edge sits a tracking unit inside its box and misses the wordmark's by
+     that much. Pull the box back over it. */
+  margin-right: -0.1em;
   text-shadow: 0 0 10px rgba(65, 173, 255, 0.12);
 }
 
@@ -140,27 +150,20 @@ p, li {
   }
 }
 
-/* Responsive sizing */
+/* Responsive sizing. Note this only reaches a logo outside the header and the
+   footer, which are the only two places one appears: both set --logo-size with
+   a more specific selector, so neither narrows on a phone. Left as it was
+   rather than quietly changing the mobile masthead. */
 @media (max-width: 768px) {
-  .overlake-main {
-    font-size: 2.2em;
-  }
-  .overlake-bio {
-    font-size: 1.1em;
+  .overlake-logo {
+    --logo-size: 2.2em;
   }
 }
 
 /* Header integration */
 header .overlake-logo {
   margin: 1rem 0;
-}
-
-header .overlake-main {
-  font-size: 2.5em;
-}
-
-header .overlake-bio {
-  font-size: 1.2em;
+  --logo-size: 2.5em;
 }
 
 /* Inline version for navigation or small spaces */
@@ -188,14 +191,7 @@ header .overlake-bio {
 footer .overlake-logo {
   text-align: center;
   margin: 2rem auto;
-}
-
-footer .overlake-main {
-  font-size: 2em;
-}
-
-footer .overlake-bio {
-  font-size: 1em;
+  --logo-size: 2em;
 }
 
 /* ========================================
