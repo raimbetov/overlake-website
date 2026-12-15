@@ -438,6 +438,23 @@ a {
   border-radius: var(--radius-sm);
 }
 
+/* A state, not an action. The links row is otherwise all buttons, so the pill
+   is told apart by shape — fully round against their soft rectangles — and by
+   having no hover, no pointer and none of the cursor bloom the buttons carry.
+   It takes no accent colour either: amber is the convention for "beta", but no
+   warm hue appears anywhere in this site's visual language, and a cyan pill
+   would compete with the live button it qualifies. Muted is the point — it
+   should read as a caveat on the link beside it, not as a second link. */
+.entry-pill {
+  display: flex;
+  align-items: center;
+  padding: 3px 11px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(159, 173, 190, 0.35);
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
 /* ========================================
    5b. CALLOUT (semantic info note)
    ======================================== */
@@ -575,7 +592,8 @@ h1 {
 .post-source,
 .entry-source,
 .team-role,
-.entry-link {
+.entry-link,
+.entry-pill {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -2217,9 +2235,28 @@ body.loading * {
   .post-source,
   .entry-source,
   .team-role,
-  .entry-link {
+  .entry-link,
+  .entry-pill {
     font-family: inherit;
     letter-spacing: normal;
+  }
+
+  /* On paper the ring prints as an empty box around a word. Flatten it and
+     bracket the word instead, so it still reads as a qualifier on the link
+     before it rather than as a stray noun. */
+  .entry-pill {
+    display: inline;
+    padding: 0;
+    border: none;
+    color: inherit;
+  }
+
+  .entry-pill::before {
+    content: "(";
+  }
+
+  .entry-pill::after {
+    content: ")";
   }
 
   .entry-link {

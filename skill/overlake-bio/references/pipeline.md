@@ -2,7 +2,7 @@
 
 ## ECM Aging Atlas
 
-<https://ecm-atlas.fly.dev> hosts the live knowledgebase of time-resolved matrisome
+<https://matrix-bio.tech/> hosts the live knowledgebase of time-resolved matrisome
 signatures extracted from public proteomic datasets. See `projects.md` §3 for
 scope and the proposal DOI.
 
