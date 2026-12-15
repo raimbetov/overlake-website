@@ -49,7 +49,7 @@ Proposal: [10.5281/zenodo.14719968](https://doi.org/10.5281/zenodo.14719968)
 ## 3. The Extracellular Matrix Aging Atlas · Data
 
 <https://overlake.notion.site/Extracellular-matrix-aging-atlas-10e0f2ecd2f545afad43fd971cce5be7>
-· Live: <https://ecm-atlas.fly.dev>
+· Live: <https://matrix-bio.tech/>
 
 A knowledgebase collecting **time-resolved matrisome signatures** extracted from
 public proteomic datasets.
