@@ -1576,18 +1576,31 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
 .highlight-dots {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
 }
 
 /* The entry rail's node, reused: a hollow ring that fills when it is the one
-   you are looking at. Same size, same border, same cyan. */
+   you are looking at. Same size, same border, same cyan. The button itself is
+   an invisible 24px target, the WCAG 2.2 minimum, and ::before draws the 10px
+   dot in the middle of it; the targets sit edge to edge, so they need no gap. */
 .highlight-dot {
-  width: 10px;
-  height: 10px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   margin: 0;
-  border: 1px solid rgba(125, 196, 228, 0.55);
+  border: 0;
   border-radius: 50%;
+  background: transparent;
+  overflow: visible;
+}
+
+/* The :hover form is listed to outrank the generic button bloom, which would
+   otherwise grow this pseudo-element to 200px. */
+.highlight-dot::before,
+.highlight-dot:hover::before {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(125, 196, 228, 0.55);
   background: transparent;
   transition:
     background-color 0.5s var(--ease-out-quart),
@@ -1595,14 +1608,30 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
     box-shadow 0.5s var(--ease-out-quart);
 }
 
-.highlight-dot[aria-current="true"] {
+.highlight-dot::after {
+  content: none;
+}
+
+.highlight-dot[aria-current="true"]::before,
+.highlight-dot[aria-current="true"]:hover::before {
   background: var(--links);
   border-color: var(--links);
   box-shadow: 0 0 12px rgba(65, 173, 255, 0.35);
 }
 
+/* Generic button hover and focus styles would show up the invisible target;
+   only a keyboard focus ring should. */
+.highlight-dot:hover {
+  background: transparent;
+}
+
+.highlight-dot:hover:not(:focus-visible),
+.highlight-dot:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+
 @media (hover: hover) {
-  .highlight-dot:hover {
+  .highlight-dot:hover::before {
     border-color: var(--links);
   }
 }
@@ -1993,10 +2022,10 @@ footer > p {
   }
 }
 
+/* The ring itself comes from the site-wide :focus-visible rule */
 .social-link:focus-visible {
   color: var(--links);
-  outline: none;
-  filter: drop-shadow(0 0 6px rgba(65, 173, 255, 0.35));
+  border-radius: var(--radius-sm);
 }
 
 /* ========================================
