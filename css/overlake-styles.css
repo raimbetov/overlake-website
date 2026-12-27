@@ -327,6 +327,9 @@ a {
 
 .nav-button,
 .entry-link {
+  /* Links default to content-box, so the full-width mobile nav button would
+     add its padding and border on top of 100% and scroll the page sideways. */
+  box-sizing: border-box;
   padding: 8px 12px;
   /* Flex-center the label so it stays centered on both axes even for the
      longest label ("documentation"); text-align can't center nowrap text
@@ -757,9 +760,24 @@ section {
     transform 0.7s var(--ease-out-quart),
     background-color 0.7s var(--ease-out-quart);
   border-radius: var(--radius-md);
-  padding: var(--space-md);
-  margin: 0 calc(-1 * var(--space-md));
+  padding: var(--space-md) var(--section-bleed);
+  margin: 0 calc(-1 * var(--section-bleed));
   position: relative;
+}
+
+/* How far a section reaches past the text column on each side; the padding
+   gives the same amount back, so the text stays level with the page's h2.
+   Once the 800px column fills the viewport only the body's 10px gutter is left
+   to bleed into, and anything wider scrolls the page sideways. 850px is the
+   column, both bleeds and a scrollbar. Phones drop the margin altogether. */
+:root {
+  --section-bleed: var(--space-md);
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+  :root {
+    --section-bleed: 10px;
+  }
 }
 
 /* Cyan glow on hover, echoing the index.html navigation panels */
@@ -796,12 +814,12 @@ section {
 
    The rail lands on the text column's left edge, level with the page's h2,
    and the entries indent from it. Anchoring it there rather than out in the
-   section's negative bleed is what keeps it on screen: below ~840px the body
-   sits only 10px from the viewport edge while a section bleeds 16px past it,
-   so a rail in that gutter would put half of every node off the page. The
+   section's negative bleed is what keeps it on screen: below ~850px a section
+   bleeds right to the viewport edge, so a rail in that gutter would put half
+   of every node off the page. The
    inset is the bleed itself, which the mobile breakpoint drops to zero. */
 main.rail {
-  --rail-inset: var(--space-md);
+  --rail-inset: var(--section-bleed);
 }
 
 @media (max-width: 600px) {
@@ -1411,6 +1429,12 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
   color: var(--text-main);
 }
 
+/* A second paragraph needs more air than the first has under the title, but
+   less than the button row, so the copy still reads as one block. */
+.highlight-copy + .highlight-copy {
+  margin-top: 0.75rem;
+}
+
 /* The entry-links row brings its own top margin, sized for body copy; inside
    a card the slide's padding already carries that space. */
 .highlight-slide .entry-links {
@@ -1558,18 +1582,31 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
 .highlight-dots {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
 }
 
 /* The entry rail's node, reused: a hollow ring that fills when it is the one
-   you are looking at. Same size, same border, same cyan. */
+   you are looking at. Same size, same border, same cyan. The button itself is
+   an invisible 24px target, the WCAG 2.2 minimum, and ::before draws the 10px
+   dot in the middle of it; the targets sit edge to edge, so they need no gap. */
 .highlight-dot {
-  width: 10px;
-  height: 10px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   margin: 0;
-  border: 1px solid rgba(125, 196, 228, 0.55);
+  border: 0;
   border-radius: 50%;
+  background: transparent;
+  overflow: visible;
+}
+
+/* The :hover form is listed to outrank the generic button bloom, which would
+   otherwise grow this pseudo-element to 200px. */
+.highlight-dot::before,
+.highlight-dot:hover::before {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(125, 196, 228, 0.55);
   background: transparent;
   transition:
     background-color 0.5s var(--ease-out-quart),
@@ -1577,14 +1614,30 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
     box-shadow 0.5s var(--ease-out-quart);
 }
 
-.highlight-dot[aria-current="true"] {
+.highlight-dot::after {
+  content: none;
+}
+
+.highlight-dot[aria-current="true"]::before,
+.highlight-dot[aria-current="true"]:hover::before {
   background: var(--links);
   border-color: var(--links);
   box-shadow: 0 0 12px rgba(65, 173, 255, 0.35);
 }
 
+/* Generic button hover and focus styles would show up the invisible target;
+   only a keyboard focus ring should. */
+.highlight-dot:hover {
+  background: transparent;
+}
+
+.highlight-dot:hover:not(:focus-visible),
+.highlight-dot:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+
 @media (hover: hover) {
-  .highlight-dot:hover {
+  .highlight-dot:hover::before {
     border-color: var(--links);
   }
 }
@@ -1975,10 +2028,10 @@ footer > p {
   }
 }
 
+/* The ring itself comes from the site-wide :focus-visible rule */
 .social-link:focus-visible {
   color: var(--links);
-  outline: none;
-  filter: drop-shadow(0 0 6px rgba(65, 173, 255, 0.35));
+  border-radius: var(--radius-sm);
 }
 
 /* ========================================
@@ -2176,6 +2229,17 @@ body.loading * {
    ======================================== */
 
 @media print {
+  /* The page declares a dark color-scheme, which Chrome also paints into the
+     sheet's margins. The text tokens are tuned for the dark ground and print
+     as pale grey, so they are redefined for paper here. */
+  :root {
+    color-scheme: light;
+    --text-bright: #111;
+    --text-main: #111;
+    --text-muted: #555;
+    --links: #0645ad;
+  }
+
   body {
     background: #fff !important;
     color: #111 !important;
@@ -2285,6 +2349,16 @@ body.loading * {
     background: none;
     transform: none;
     border-radius: 0;
+  }
+
+  /* The bundle's buttons keep their shape but lose the translucent dark fill,
+     which prints as a grey slab. */
+  .agent-download,
+  .agent-copy {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: #bbb;
   }
 
   .reveal-enabled section:not(.panel-grid),
