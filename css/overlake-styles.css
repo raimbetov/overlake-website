@@ -327,6 +327,9 @@ a {
 
 .nav-button,
 .entry-link {
+  /* Links default to content-box, so the full-width mobile nav button would
+     add its padding and border on top of 100% and scroll the page sideways. */
+  box-sizing: border-box;
   padding: 8px 12px;
   /* Flex-center the label so it stays centered on both axes even for the
      longest label ("documentation"); text-align can't center nowrap text
@@ -757,9 +760,24 @@ section {
     transform 0.7s var(--ease-out-quart),
     background-color 0.7s var(--ease-out-quart);
   border-radius: var(--radius-md);
-  padding: var(--space-md);
-  margin: 0 calc(-1 * var(--space-md));
+  padding: var(--space-md) var(--section-bleed);
+  margin: 0 calc(-1 * var(--section-bleed));
   position: relative;
+}
+
+/* How far a section reaches past the text column on each side; the padding
+   gives the same amount back, so the text stays level with the page's h2.
+   Once the 800px column fills the viewport only the body's 10px gutter is left
+   to bleed into, and anything wider scrolls the page sideways. 850px is the
+   column, both bleeds and a scrollbar. Phones drop the margin altogether. */
+:root {
+  --section-bleed: var(--space-md);
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+  :root {
+    --section-bleed: 10px;
+  }
 }
 
 /* Cyan glow on hover, echoing the index.html navigation panels */
@@ -796,12 +814,12 @@ section {
 
    The rail lands on the text column's left edge, level with the page's h2,
    and the entries indent from it. Anchoring it there rather than out in the
-   section's negative bleed is what keeps it on screen: below ~840px the body
-   sits only 10px from the viewport edge while a section bleeds 16px past it,
-   so a rail in that gutter would put half of every node off the page. The
+   section's negative bleed is what keeps it on screen: below ~850px a section
+   bleeds right to the viewport edge, so a rail in that gutter would put half
+   of every node off the page. The
    inset is the bleed itself, which the mobile breakpoint drops to zero. */
 main.rail {
-  --rail-inset: var(--space-md);
+  --rail-inset: var(--section-bleed);
 }
 
 @media (max-width: 600px) {
@@ -2176,6 +2194,17 @@ body.loading * {
    ======================================== */
 
 @media print {
+  /* The page declares a dark color-scheme, which Chrome also paints into the
+     sheet's margins. The text tokens are tuned for the dark ground and print
+     as pale grey, so they are redefined for paper here. */
+  :root {
+    color-scheme: light;
+    --text-bright: #111;
+    --text-main: #111;
+    --text-muted: #555;
+    --links: #0645ad;
+  }
+
   body {
     background: #fff !important;
     color: #111 !important;
@@ -2285,6 +2314,16 @@ body.loading * {
     background: none;
     transform: none;
     border-radius: 0;
+  }
+
+  /* The bundle's buttons keep their shape but lose the translucent dark fill,
+     which prints as a grey slab. */
+  .agent-download,
+  .agent-copy {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: #bbb;
   }
 
   .reveal-enabled section:not(.panel-grid),

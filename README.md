@@ -64,7 +64,7 @@ Static website for `overlake-bio.tech`, served via GitHub Pages.
 - The carousel works without JS: the track is a scroll-snap row, and its scrollbar stays visible until the script replaces it with arrows and dots
 - `prefers-reduced-motion` disables particle rendering and scroll-reveal
 - Hyphenation is enabled for justified long-form text and disabled on narrow/mobile layout
-- All internal links are relative, so pages render correctly whether opened directly or served
+- All internal links are relative, so pages render correctly whether opened directly or served. The exception is `404.html`, which uses root-relative paths because it is served at any missed URL
 
 ## Deployment
 
