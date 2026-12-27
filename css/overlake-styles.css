@@ -1429,6 +1429,12 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
   color: var(--text-main);
 }
 
+/* A second paragraph needs more air than the first has under the title, but
+   less than the button row, so the copy still reads as one block. */
+.highlight-copy + .highlight-copy {
+  margin-top: 0.75rem;
+}
+
 /* The entry-links row brings its own top margin, sized for body copy; inside
    a card the slide's padding already carries that space. */
 .highlight-slide .entry-links {
