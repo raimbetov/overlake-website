@@ -7,7 +7,7 @@ Static website for `overlake-bio.tech`, served via GitHub Pages.
 ## Under The Hood
 
 - **Site type:** Multi-page static HTML (no build step)
-- **Core pages:** `index.html`, `about.html`, `projects.html`, `publications.html`, `media.html`, `blog.html`, plus a styled `404.html` (`documentation.html` is retained as a legacy page, outside the nav)
+- **Core pages:** `index.html`, `about.html`, `projects.html`, `publications.html`, `media.html`, `blog.html`, plus a styled `404.html`
 - **Agent skill:** `skill/overlake-bio/` is a portable context bundle for AI agents, published as a root `SKILL.md`, a `skill/overlake-bio.zip` download, and an `llms.txt` index
 - **Styling:** `css/dark.min.css` (Water.css base) + custom layer in `css/overlake-styles.css` (design tokens, typography, animations, panels and cards, figures, print styles)
 - **Home layout:** masthead descriptor under the logo, a highlights carousel, the section panel grid, then the agent bundle. The carousel is a CSS scroll-snap row — it swipes and scrolls with no script; JS only adds arrows, dots and arrow keys
@@ -29,7 +29,6 @@ Static website for `overlake-bio.tech`, served via GitHub Pages.
 ├── publications.html
 ├── media.html
 ├── blog.html
-├── documentation.html          # legacy, not in the nav
 ├── 404.html
 ├── SKILL.md                    # agent skill, alias of skill/overlake-bio/SKILL.md
 ├── llms.txt                    # llmstxt.org index
