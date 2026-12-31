@@ -527,6 +527,17 @@ a {
   color: var(--text-muted);
 }
 
+/* The same pill closing a citation, where it runs in the text rather than
+   sitting in a links row. Tighter, so it does not open up the line. */
+p > .entry-pill {
+  display: inline-flex;
+  margin-left: var(--space-xs);
+  padding: 0 9px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  vertical-align: 0.08em;
+}
+
 /* ========================================
    5b. CALLOUT (semantic info note)
    ======================================== */
@@ -2393,9 +2404,12 @@ body.loading * {
   /* On paper the ring prints as an empty box around a word. Flatten it and
      bracket the word instead, so it still reads as a qualifier on the link
      before it rather than as a stray noun. */
-  .entry-pill {
+  .entry-pill,
+  p > .entry-pill {
     display: inline;
+    margin: 0;
     padding: 0;
+    font-size: inherit;
     border: none;
     color: inherit;
   }
