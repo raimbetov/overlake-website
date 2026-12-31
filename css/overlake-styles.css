@@ -58,7 +58,7 @@
 
   /* The one raised surface: the header bar, the home panels, the callout, the
      carousel slides and the post cards all sit on this near-black. */
-  --surface: rgba(9, 14, 19, 0.86);
+  --surface: rgba(9, 14, 19, 0.5);
 
   /* Border radius scale */
   --radius-sm: 4px;
@@ -547,9 +547,10 @@ p > .entry-pill {
    ======================================== */
 
 /* Same surface as the index.html navigation panels — border,
-   near-black fill, drop shadow, and diagonal viewfinder corners. Static, though:
-   this is a note rather than a link, so it gets no hover lift. Padding is
-   wider than the panels' so the content clears the corner marks. */
+   near-black fill, drop shadow — plus the diagonal corner marks the panels
+   once had. Static, though: this is a note rather than a link, so it gets no
+   hover lift. Padding is wider than the panels' so the content clears the
+   marks. */
 .callout {
   display: flex;
   align-items: flex-start;
@@ -1779,30 +1780,21 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
     box-shadow 0.55s var(--ease-out-quart);
 }
 
-/* Viewfinder corners at opposite ends of the panel. A single floating bracket
-   read as a stray mark once the content was centred; a diagonal pair hugs the
-   edges instead, so it frames the cluster rather than competing with it. */
-.navigation-panel::before,
-.navigation-panel::after {
-  content: "";
+/* The drifting web, drawn by js/panel-field.js. The mask thins it out behind
+   the centered title so the words stay clear; the spans are positioned only to
+   sit above the canvas. */
+.panel-field {
   position: absolute;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0 solid rgba(125, 196, 228, 0.5);
-  opacity: 0.6;
-  transition: transform 0.55s var(--ease-out-quart), opacity 0.55s var(--ease-out-quart);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(62% 58% at 50% 50%, rgba(0, 0, 0, 0.28) 30%, #000 100%);
+  mask-image: radial-gradient(62% 58% at 50% 50%, rgba(0, 0, 0, 0.28) 30%, #000 100%);
 }
 
-.navigation-panel::before {
-  inset: 0.7rem auto auto 0.7rem;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-
-.navigation-panel::after {
-  inset: auto 0.7rem 0.7rem auto;
-  border-bottom-width: 1px;
-  border-right-width: 1px;
+.navigation-panel > span {
+  position: relative;
 }
 
 /* Muted to match .panel-copy: the ordinal is decoration, so the two quiet
@@ -1840,17 +1832,6 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
     box-shadow:
       0 22px 60px rgba(0, 0, 0, 0.34),
       0 0 36px rgba(65, 173, 255, 0.12);
-  }
-
-  /* The pair pushes apart on hover — the frame opening up */
-  .navigation-panel:hover::before {
-    opacity: 1;
-    transform: translate(-3px, -3px);
-  }
-
-  .navigation-panel:hover::after {
-    opacity: 1;
-    transform: translate(3px, 3px);
   }
 }
 
@@ -2345,6 +2326,7 @@ body.loading * {
 
   /* Drop decorative and interactive chrome from the printed page */
   #particles-js,
+  .panel-field,
   .button-nav,
   .skip-link,
   .callout-icon,
@@ -2537,8 +2519,6 @@ body.loading * {
     color: #111 !important;
   }
 
-  .navigation-panel::before,
-  .navigation-panel::after,
   .callout::before,
   .callout::after,
   main.rail > section::before,
