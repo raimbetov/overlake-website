@@ -78,8 +78,13 @@
    1. BACKGROUND
    ======================================== */
 
+/* The gradient on top darkens the photograph toward the production site's
+   near-black ground, more at the foot than the head, without losing the water.
+   It blends normally; the photograph multiplies into the base colour. */
 body {
   background:
+    linear-gradient(rgba(12, 18, 25, 0.54), rgba(12, 18, 25, 0.76))
+      center / cover no-repeat fixed,
     image-set(
       url("../asset/water-6901805_1920.webp") type("image/webp"),
       url("../asset/water-6901805_1920.jpg") type("image/jpeg")
@@ -88,7 +93,7 @@ body {
   background-color: #202b38; /* match your CSS theme color */
   background-size: cover;
   background-attachment: fixed;
-  background-blend-mode: multiply;
+  background-blend-mode: normal, multiply;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
   animation: fadeIn 0.8s ease-out;
