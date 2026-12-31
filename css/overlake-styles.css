@@ -58,7 +58,7 @@
 
   /* The one raised surface: the header bar, the home panels, the callout, the
      carousel slides and the post cards all sit on this near-black. */
-  --surface: rgba(9, 14, 19, 0.86);
+  --surface: rgba(9, 14, 19, 0.5);
 
   /* Border radius scale */
   --radius-sm: 4px;
