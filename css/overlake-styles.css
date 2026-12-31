@@ -2228,6 +2228,13 @@ body.loading * {
     background-attachment: scroll;
   }
 
+  /* Scrolling with the page, the photograph is only as tall as the page. On
+     one shorter than the screen, such as the 404, it would stop partway down
+     and leave the bare base colour showing below. */
+  html {
+    min-height: 100%;
+  }
+
   .nav-button {
     padding: 0.35rem 0.4rem;
     font-size: 0.64rem;
