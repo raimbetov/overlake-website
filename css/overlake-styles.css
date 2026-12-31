@@ -7,14 +7,32 @@
    0. FONTS & DESIGN TOKENS
    ======================================== */
 
-/* Self-hosted Fraunces (variable serif) for headings only. No font CDN.
-   Body text stays on the Water.css system sans stack. */
+/* Self-hosted Fraunces (variable serif) for headings only. No font CDN. */
 @font-face {
   font-family: "Fraunces";
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
   src: url("../asset/fonts/Fraunces-latin.woff2") format("woff2");
+}
+
+/* Self-hosted Inter (variable) for body text, and Space Grotesk (variable) for
+   the wordmark only. Both are the production site's faces, so moving between
+   the two sites does not change the voice. OFL, licences alongside the files. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../asset/fonts/Inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../asset/fonts/SpaceGrotesk-latin.woff2") format("woff2");
 }
 
 /* Self-hosted JetBrains Mono (variable) for the label role only — the small
@@ -71,6 +89,7 @@ body {
   background-size: cover;
   background-attachment: fixed;
   background-blend-mode: multiply;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
   animation: fadeIn 0.8s ease-out;
 }
@@ -98,35 +117,35 @@ p, li {
 
 /* The lockup is sized from one knob. `biotechnologies` is set at a fixed
    fraction of the wordmark so the two lines come out the same width: 15
-   characters against 8, which lands at 0.44 for this stack. Every context
+   characters against 8, which lands at 0.405 for Space Grotesk. Every context
    below changes --logo-size only — set the two sizes separately and the
    widths drift apart again. */
 .overlake-logo {
   text-align: right;
   line-height: 0.85;
   margin: 2rem 0;
-  font-family: inherit; /* Uses water.css system fonts */
+  font-family: "Space Grotesk", system-ui, sans-serif;
   --logo-size: 3em;
 }
 
 .overlake-main {
   font-size: var(--logo-size);
-  font-weight: 200;
+  font-weight: 400;
   color: var(--text-bright, #212529);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   margin-bottom: 5px;
 }
 
 .overlake-lake {
   color: var(--links, #0076d1);
-  font-weight: 300;
+  font-weight: 400;
   text-shadow: 0 0 12px rgba(65, 173, 255, 0.15);
 }
 
 /* Bright, not blue — matches the ".bio" in the footer's .overlake-inline and
    keeps it legible against the water photograph. Only "lake" stays accented. */
 .overlake-bio {
-  font-size: calc(var(--logo-size) * 0.44);
+  font-size: calc(var(--logo-size) * 0.405);
   color: var(--text-bright, #212529);
   font-weight: 400;
   letter-spacing: 0.1em;
@@ -169,6 +188,7 @@ header .overlake-logo {
 /* Inline version for navigation or small spaces */
 .overlake-inline {
   display: inline-block;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.5em;
   font-weight: 300;
   color: var(--text-bright, #212529);
@@ -207,6 +227,12 @@ footer .overlake-logo {
   word-break: normal;
 }
 
+/* Citation and link lists are short lines ending in an unbreakable DOI or URL,
+   which justification can only square off by opening rivers between words. */
+main ul > li > p.justified-text {
+  text-align: left;
+}
+
 /* Section tag separator and label in headings. The separator is plain text —
    headings no longer link out, so an accent here would suggest an affordance
    that isn't there. */
@@ -226,8 +252,8 @@ footer .overlake-logo {
    marker on a publication. Same treatment as
    .panel-copy and .section-tag, but sized in rem rather than em — .section-tag
    only lands at ~14px because an h3 scales it up, and inside body text the
-   same 0.75em would drop it to 12px. Body copy is already the system sans
-   stack, so unlike .section-tag these need no font-family override. Grouped so
+   same 0.75em would drop it to 12px. Body copy is already in the
+   body face, so unlike .section-tag these need no font-family override. Grouped so
    the two stay in step. */
 .page-intro,
 .entry-source,
@@ -576,7 +602,7 @@ h1 {
 }
 
 /* The label role — the site's third voice.
-   Headings are Fraunces, prose is the Water.css system sans, and everything
+   Headings are Fraunces, prose is Inter, and everything
    between the two is metadata: the tag after a heading's "|", the panel
    ordinals and descriptors, an outlet name, a [preprint] marker, a job title,
    the full/deck/demo buttons. All of it used to be body sans at 300 weight
