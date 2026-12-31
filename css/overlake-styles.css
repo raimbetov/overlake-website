@@ -179,10 +179,58 @@ p, li {
   }
 }
 
-/* Header integration */
+/* Header integration: the wordmark is the bar's left end, and a home link */
 header .overlake-logo {
-  margin: 1rem 0;
-  --logo-size: 2.5em;
+  flex: none;
+  margin: 0;
+  text-align: left;
+  --logo-size: 1.6em;
+}
+
+a.overlake-logo {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: opacity 0.25s var(--ease-out-quart);
+}
+
+a.overlake-logo:focus-visible {
+  outline: 2px solid var(--links);
+  outline-offset: 6px;
+}
+
+@media (hover: hover) {
+  a.overlake-logo:hover {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+  }
+}
+
+/* The site header: one slim bar on every page, holding the wordmark and either
+   the nav or, on the homepage, the descriptor. It is only as wide as the body
+   column, so the spread shadow paints the same tone out to both window edges
+   and clip-path keeps that shadow from spilling above or below the bar. */
+body {
+  margin-top: 0;
+}
+
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 0.7rem 0;
+  background: rgba(9, 14, 19, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 100vmax rgba(9, 14, 19, 0.86);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 1px solid rgba(125, 196, 228, 0.16);
 }
 
 /* Inline version for navigation or small spaces */
@@ -335,31 +383,42 @@ a {
   }
 }
 
-/* Navigation buttons */
+/* Navigation, set as plain labels at the right end of the header bar. The one
+   place the site forces uppercase: these are five fixed words, not metadata
+   whose casing means something. */
 .button-nav {
   display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  margin: 25px 0;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin: 0;
 }
 
-.button-nav .nav-button {
-  flex: 1;
-  text-align: center;
-  min-width: 0;
+.nav-button {
+  padding: 0.5rem 0.7rem;
+  font: 500 0.74rem "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
   white-space: nowrap;
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
 }
 
-.nav-button,
+.nav-button[aria-current="page"] {
+  color: var(--links);
+}
+
+@media (hover: hover) {
+  .nav-button:hover {
+    color: var(--links);
+    text-decoration: none;
+  }
+}
+
 .entry-link {
-  /* Links default to content-box, so the full-width mobile nav button would
-     add its padding and border on top of 100% and scroll the page sideways. */
   box-sizing: border-box;
   padding: 8px 12px;
-  /* Flex-center the label so it stays centered on both axes even for the
-     longest label ("documentation"); text-align can't center nowrap text
-     that overflows its box, but justify-content can. */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -377,13 +436,11 @@ a {
     transform 0.5s var(--ease-out-quart);
   position: relative;
   overflow: hidden;
-  /* Ensure nav-button text is visible */
   color: var(--text-main) !important;
   -webkit-text-fill-color: var(--text-main) !important;
 }
 
 @media (hover: hover) {
-  .nav-button:hover,
   .entry-link:hover {
     background: var(--links);
     color: var(--background-body) !important;
@@ -396,7 +453,6 @@ a {
 }
 
 /* Classy cursor interaction for buttons */
-.nav-button::before,
 .entry-link::before {
   content: '';
   position: absolute;
@@ -412,25 +468,10 @@ a {
 }
 
 @media (hover: hover) {
-  .nav-button:hover::before,
   .entry-link:hover::before {
     width: 200px;
     height: 200px;
   }
-}
-
-/* Active page indicator.
-   The underline is drawn with an inset box-shadow (not a thicker bottom
-   border) so the border stays symmetric and the label stays vertically
-   centered — a 2px border-bottom would shift the text up ~1px. */
-.nav-button[aria-current="page"] {
-  color: var(--links) !important;
-  -webkit-text-fill-color: var(--links) !important;
-  border-color: rgba(65, 173, 255, 0.5);
-  background: rgba(65, 173, 255, 0.12);
-  box-shadow:
-    inset 0 -2px 0 var(--links),
-    inset 0 0 18px rgba(65, 173, 255, 0.08);
 }
 
 /* ========================================
@@ -440,15 +481,12 @@ a {
 /* The outbound links on a project or media entry used to trail the body copy
    as ` • full • deck`. They sit under it now, as buttons.
 
-   They are the nav button, shrunk: the surface, border, hover lift and cursor
-   bloom all come from the .nav-button rules above, which carry .entry-link in
-   their selector lists, so the site has one button and not two that drift
-   apart. Only the size is restated here. Smaller because these sit inside a
-   paragraph's margin rather than across the page — at nav size, four letters
-   on a full-width control would outweigh the entry they belong to.
+   They are the site's button: the surface, border, hover lift and cursor bloom
+   come from the .entry-link rules above, and only the size is set here. Small
+   because they sit inside a paragraph's margin and must not outweigh the entry
+   they belong to.
 
-   The row is a flex container so the buttons hug their labels and sit left,
-   rather than stretching the way `.button-nav .nav-button` does. It takes
+   The row is a flex container so the buttons hug their labels and sit left. It takes
    .indented in the markup to track the body paragraph's margin at both
    breakpoints; the font-size lives on the buttons and never on the row,
    because .indented is set in em and would shrink with it. */
@@ -1247,27 +1285,27 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
    8d. SITE THESIS (home)
    ======================================== */
 
-/* The homepage's descriptor, sitting under the wordmark as the second line of
-   the masthead rather than as a statement of its own. It replaced the thesis
+/* The homepage's descriptor, sitting across the header bar from the wordmark
+   as the second half of the masthead rather than as a statement of its own. It replaced the thesis
    line, which read as a manifesto at display size; what goes under a wordmark
    is what the organization is, not what it argues. The claim still travels in
    the page's meta description and in llms.txt.
 
    It is the site's only h1 — the inner pages open on an h2 — and it earns that
    by using the site's own contrast rather than shrinking out of the way. Set
-   in Fraunces, inherited from the heading rule, under a wordmark that is sans:
+   in Fraunces, inherited from the heading rule, beside a wordmark that is sans:
    the serif-against-sans pairing the whole site is built on, stated once at
    the top of the page. Weight 400, not the headings' 600, because this is a
    third step down from "overlake" and ".bio", not a fourth voice.
 
-   Right-aligned because the logo is: the two are one lockup, and a centred or
-   left-set line beneath a right-set wordmark would read as a loose fragment. */
+   Right-aligned because it holds the bar's right end, where the inner pages
+   carry their nav. */
 .site-descriptor {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-md);
-  margin: var(--space-md) 0 0;
+  margin: 0;
   font-size: clamp(1rem, 1.5vw, 1.18rem);
   font-weight: 400;
   line-height: 1.4;
@@ -1386,7 +1424,7 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
    .carousel-enabled on <html> — the controls stay hidden and the scrollbar
    stays visible until it does, so a reader without JS keeps a way to move. */
 .highlights {
-  margin: var(--space-xl) 0 var(--space-2xl);
+  margin: calc(var(--space-xl) + var(--space-lg)) 0 var(--space-2xl);
 }
 
 .highlight-track {
@@ -1550,7 +1588,7 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
 
 /* Water.css forces button colour with !important, so these set the glyph's
    stroke directly rather than inheriting currentColor. The surface, the hover
-   lift and the cursor bloom are the .nav-button language, restated because a
+   lift and the cursor bloom are the .entry-link language, restated because a
    button element cannot borrow that selector's background wholesale. */
 .highlight-arrow {
   display: inline-flex;
@@ -1683,7 +1721,7 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
     padding: var(--space-md);
   }
 
-  /* Thumb targets on the arrows, matching the mobile .nav-button minimum */
+  /* Thumb targets on the arrows, 44px being the usual minimum */
   .highlight-arrow {
     width: 44px;
     height: 44px;
@@ -1812,7 +1850,7 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
 /* A plain content section, styled exactly like the sections on the inner
    pages — no border, no panel background, just the shared `section` padding
    and hover glow. Only the download affordance carries styling, and it
-   borrows the established .nav-button language rather than inventing one.
+   borrows the established .entry-link language rather than inventing one.
 
    The carousel's fourth slide introduces this block and links down to it, so
    the controls live in exactly one place: the copy-to-clipboard script binds a
@@ -1885,7 +1923,7 @@ main.rail > section:not(:has(h3)) li:first-child > p::before {
 }
 
 @media (hover: hover) {
-  /* Shares the lift and shadow with .agent-download (and .nav-button, and the
+  /* Shares the lift and shadow with .agent-download (and .entry-link, and the
      footer icons) — hover motion is consistent across the site. Only the fill
      differs, which is what marks this as the secondary action. */
   .agent-copy:hover {
@@ -2069,7 +2107,12 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Keep anchored headings clear of the top edge on in-page jumps */
+/* Keep anchored headings clear of the sticky header on in-page jumps, and
+   keyboard focus from landing underneath it */
+html {
+  scroll-padding-top: 4rem;
+}
+
 h1, h2, h3, [id] {
   scroll-margin-top: var(--space-xl);
 }
@@ -2174,23 +2217,19 @@ body.loading * {
   }
 
   .nav-button {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* The descriptor takes two lines beside the wordmark here; the hairline
+     would take the room it needs. */
+  .site-descriptor::before {
+    display: none;
   }
 
   .panel-title {
     font-size: 1.65rem;
-  }
-
-  .button-nav {
-    flex-direction: column;
-  }
-
-  .button-nav .nav-button {
-    flex: none;
-    width: 100%;
   }
 
   .panel-grid {
@@ -2274,6 +2313,17 @@ body.loading * {
     animation: none;
   }
 
+  /* The bar is a screen device: on paper it is a plain masthead line */
+  body > header {
+    position: static;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    clip-path: none;
+    border-bottom: 1px solid #bbb;
+  }
+
   /* Drop decorative and interactive chrome from the printed page */
   #particles-js,
   .button-nav,
@@ -2295,6 +2345,10 @@ body.loading * {
   a {
     color: #0645ad !important;
     text-decoration: underline;
+  }
+
+  a.overlake-logo {
+    text-decoration: none;
   }
 
   /* Expose destination URLs for external links */
