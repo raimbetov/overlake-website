@@ -284,12 +284,6 @@ footer .overlake-logo {
   word-break: normal;
 }
 
-/* Citation and link lists are short lines ending in an unbreakable DOI or URL,
-   which justification can only square off by opening rivers between words. */
-main ul > li > p.justified-text {
-  text-align: left;
-}
-
 /* Section tag separator and label in headings. The separator is plain text —
    headings no longer link out, so an accent here would suggest an affordance
    that isn't there. */
